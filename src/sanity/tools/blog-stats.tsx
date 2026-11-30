@@ -42,6 +42,12 @@ function BlogStats() {
   const [copied, setCopied] = useState(false)
   const achievers = rows?.filter((row) => row.current >= ANNUAL_TARGET) ?? []
 
+  useEffect(() => {
+    if (!copied) return
+    const timer = setTimeout(() => setCopied(false), 2000)
+    return () => clearTimeout(timer)
+  }, [copied])
+
   const copy = async () => {
     if (!rows) return
     const tsv = [
@@ -64,7 +70,6 @@ function BlogStats() {
       .join('\n')
     await navigator.clipboard.writeText(tsv)
     setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
   }
 
   useEffect(() => {

@@ -1,5 +1,6 @@
 import '@testing-library/jest-dom/vitest'
 import {
+  act,
   fireEvent,
   render,
   screen,
@@ -7,7 +8,7 @@ import {
   within,
 } from '@testing-library/react'
 import type { ReactNode } from 'react'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { blogStatsTool } from '../blog-stats'
 
 const { fetchRows, writeText } = vi.hoisted(() => ({
@@ -50,6 +51,10 @@ describe('Blogposts pro Person', () => {
     })
   })
 
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
   it('zeigt das Jahresziel, erreichte Ziele und fehlende Beiträge', async () => {
     fetchRows.mockResolvedValue([
       { _id: 'above', personName: 'Anna', current: 6, last: 0 },
@@ -67,7 +72,7 @@ describe('Blogposts pro Person', () => {
     ).toBeInTheDocument()
     expect(
       screen.getByText(
-        /Blogposts mit dem Tag "Apptiva lernt" zählen nicht zur Statistik/
+        /Blogposts mit dem Tag "Apptiva lernt" zählen ebenfalls zur Statistik/
       )
     ).toBeInTheDocument()
     for (const name of ['Anna', 'Beat']) {
@@ -93,6 +98,44 @@ describe('Blogposts pro Person', () => {
         ].join('\n')
       )
     )
+  })
+
+  it('setzt die Kopierbestätigung nach zwei Sekunden zurück', async () => {
+    fetchRows.mockResolvedValue([])
+    render(<BlogStats />)
+    const button = await screen.findByRole('button', {
+      name: 'Für Tabelle kopieren',
+    })
+    vi.useFakeTimers()
+
+    await act(async () => {
+      fireEvent.click(button)
+    })
+    expect(button).toHaveTextContent('Kopiert')
+
+    act(() => vi.advanceTimersByTime(1999))
+    expect(button).toHaveTextContent('Kopiert')
+    act(() => vi.advanceTimersByTime(1))
+    expect(button).toHaveTextContent('Für Tabelle kopieren')
+  })
+
+  it('entfernt den Kopiertimer beim Unmounten', async () => {
+    fetchRows.mockResolvedValue([])
+    const { unmount } = render(<BlogStats />)
+    const button = await screen.findByRole('button', {
+      name: 'Für Tabelle kopieren',
+    })
+    vi.useFakeTimers()
+
+    await act(async () => {
+      fireEvent.click(button)
+    })
+    expect(button).toHaveTextContent('Kopiert')
+    expect(vi.getTimerCount()).toBe(1)
+
+    unmount()
+
+    expect(vi.getTimerCount()).toBe(0)
   })
 
   it('zeigt an, wenn noch niemand das Jahresziel erreicht hat', async () => {
