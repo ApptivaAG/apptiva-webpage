@@ -88,4 +88,8 @@ export const authorProfilesQuery = q('*')
   .filter(
     'active == true && authorProfile.enabled == true && defined(slug.current)'
   )
-  .project({ slug: Slug, _updatedAt: q.string() })
+  .project({
+    slug: Slug,
+    _updatedAt: q.string(),
+    personName: q.string(),
+  })

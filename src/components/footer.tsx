@@ -169,42 +169,8 @@ export default function Footer({ initialYear }: { initialYear: number }) {
           <div className="grid gap-x-24 gap-y-8 text-nowrap bg-primary px-4 pb-32 pt-8 text-base-white [grid-template-columns:repeat(auto-fit,minmax(150px,1fr))] sm:p-12 sm:pb-32 lg:px-32 lg:pb-32 lg:pt-24 max-sm:[&_li]:py-1">
             <div>
               <Heading level={2} size={4} className="pb-4">
-                Fokusthemen
+                Angebot
               </Heading>
-              <ul>
-                <li>
-                  <Link href="/angebot/development/schnittstellen">
-                    <UnderlineForLink>Schnittstellen</UnderlineForLink>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/angebot/development/konfiguratoren">
-                    <UnderlineForLink>Konfiguratoren</UnderlineForLink>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/angebot/development/webshops">
-                    <UnderlineForLink>Webshops</UnderlineForLink>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/angebot/development/weiterentwicklung">
-                    <UnderlineForLink>Weiterentwicklung</UnderlineForLink>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/angebot/development/digitalisierung">
-                    <UnderlineForLink>Digitalisierung</UnderlineForLink>
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <Heading level={2} size={4} className="pb-4">
-                KI-Chatbot
-              </Heading>
-
               <ul>
                 <li>
                   <Link href="/angebot/chatbots">
@@ -212,11 +178,13 @@ export default function Footer({ initialYear }: { initialYear: number }) {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/angebot/chatbots/ki-assistent-website">
-                    <UnderlineForLink>
-                      Kundenanfragen <br />
-                      automatisch beantworten
-                    </UnderlineForLink>
+                  <Link href="/angebot/development">
+                    <UnderlineForLink>Softwareentwicklung</UnderlineForLink>
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/seitenuebersicht">
+                    <UnderlineForLink>Alle Seiten</UnderlineForLink>
                   </Link>
                 </li>
                 <li>
@@ -230,51 +198,6 @@ export default function Footer({ initialYear }: { initialYear: number }) {
                       Dokumentation
                     </UnderlineForLink>
                   </a>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <Heading level={2} size={4} className="pb-4">
-                KI &amp; Apps
-              </Heading>
-              <ul>
-                <li>
-                  <Link href="/angebot/development">
-                    <UnderlineForLink>Softwareentwicklung</UnderlineForLink>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/angebot/development/prozesse-automatisieren">
-                    <UnderlineForLink>Prozesse automatisieren</UnderlineForLink>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/angebot/development/ki-prozessautomatisierung-kmu">
-                    <UnderlineForLink>
-                      KI-Prozessautomatisierung <br /> für KMU
-                    </UnderlineForLink>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/angebot/development/ki-agenten">
-                    <UnderlineForLink>KI-Agenten</UnderlineForLink>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/angebot/development/ki-integration">
-                    <UnderlineForLink>KI-Integration</UnderlineForLink>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/angebot/development/webentwicklung">
-                    <UnderlineForLink>Webentwicklung</UnderlineForLink>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/angebot/development/app-entwicklung">
-                    <UnderlineForLink>App Entwicklung</UnderlineForLink>
-                  </Link>
                 </li>
               </ul>
             </div>
