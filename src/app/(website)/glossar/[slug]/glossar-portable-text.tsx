@@ -3,6 +3,7 @@ import SanityImage from '@/components/sanity-image'
 import Underline from '@/components/ui/underline'
 import UnderlineForLink from '@/components/ui/underline-for-link'
 import { PortableText as PortableTextType } from '@/domain/types'
+import { portableTextLinkTarget } from '@/utils/portable-text-link-target'
 
 export default function GlossaryPortableText({
   content,
@@ -29,9 +30,7 @@ export default function GlossaryPortableText({
         <Underline className={className}>{children}</Underline>
       ),
       link: ({ value, children }) => {
-        const target = (value?.href || '').startsWith('http')
-          ? '_blank'
-          : undefined
+        const target = portableTextLinkTarget(value?.href)
         return (
           <a
             href={value?.href}

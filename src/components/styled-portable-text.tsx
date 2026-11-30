@@ -2,6 +2,7 @@ import { PortableText, PortableTextComponents } from '@portabletext/react'
 import Link from 'next/link'
 import { PortableText as PortableTextType } from '@/domain/types'
 import { cn } from '@/utils/cn'
+import { portableTextLinkTarget } from '@/utils/portable-text-link-target'
 import Heading from './heading'
 import { leadStyle } from './page-header'
 import SanityImage from './sanity-image'
@@ -62,8 +63,8 @@ const StyledPortableText = ({
       link: ({ value, children }) => {
         const href = value?.href
         if (!href) return children
-        const target = href.startsWith('http') ? '_blank' : undefined
-        if (target)
+        const target = portableTextLinkTarget(href)
+        if (href.startsWith('http'))
           return (
             <a href={href} target={target} rel="noindex nofollow">
               <UnderlineForLink>{children}</UnderlineForLink>

@@ -1,6 +1,7 @@
 import { PortableText, PortableTextComponents } from '@portabletext/react'
 import Link from 'next/link'
 import { PortableText as PortableTextType } from '@/domain/types'
+import { portableTextLinkTarget } from '@/utils/portable-text-link-target'
 import SanityImage from './sanity-image'
 import Underline from './ui/underline'
 import UnderlineForLink from './ui/underline-for-link'
@@ -42,10 +43,8 @@ export default function BlogPortableText(props: {
       ),
       link: ({ value, children }) => {
         const href = value?.href
-        const target = (value?.href || '').startsWith('http')
-          ? '_blank'
-          : undefined
-        if (target)
+        const target = portableTextLinkTarget(href)
+        if (href?.startsWith('http'))
           return (
             <a href={href} target={target} rel="noindex nofollow">
               <UnderlineForLink>{children}</UnderlineForLink>
