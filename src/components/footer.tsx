@@ -39,6 +39,7 @@ export default function Footer({ initialYear }: { initialYear: number }) {
                     alt="Apptiva Logo"
                   ></Image>
                 </Link>
+                <p className="pt-3">100 % in Mitarbeiterhand</p>
                 <address className="pt-4 not-italic">
                   Apptiva AG
                   <br />
