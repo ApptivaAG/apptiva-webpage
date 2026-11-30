@@ -99,6 +99,14 @@ describe('site page inventory', () => {
     })
   })
 
+  it('does not invent modification dates for static pages', () => {
+    const pages = buildSitePages(data())
+
+    for (const sitePage of pages) {
+      expect(sitePage.sitemap?.lastModified).toBeUndefined()
+    }
+  })
+
   it('creates service and project links with their canonical paths', () => {
     const pages = buildSitePages(
       data({
@@ -130,10 +138,12 @@ describe('site page inventory', () => {
     expect(findPage(pages, '/angebot/angebot/chatbots/detail')).toMatchObject({
       title: 'Service title',
       group: 'angebot',
+      sitemap: { lastModified: new Date(updated) },
     })
     expect(findPage(pages, '/projekte/chatbot-project')).toMatchObject({
       title: 'Projektname',
       group: 'projekte',
+      sitemap: { lastModified: new Date(updated) },
     })
     expect(findPage(pages, '/projekte/chatbots')?.title).toBe('Chatbots')
     expect(findPage(pages, '/projekte/development')?.title).toBe(

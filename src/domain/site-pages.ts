@@ -61,23 +61,21 @@ const redirectSources = new Set(
 )
 
 export function buildSitePages(data: SitePageData): SitePage[] {
-  const now = () => new Date()
   const pages: SitePage[] = [
-    page('/', 'Apptiva', 'apptiva', 'weekly', 1, now()),
-    page('/angebot', 'Angebot', 'angebot', 'monthly', 0.8, now()),
+    page('/', 'Apptiva', 'apptiva', 'weekly', 1),
+    page('/angebot', 'Angebot', 'angebot', 'monthly', 0.8),
     page(
       '/angebot/chatbots/demo-vereinbaren',
       'Chatbot-Demo vereinbaren',
       'angebot',
       'monthly',
-      0.9,
-      now()
+      0.9
     ),
-    page('/ueber-uns', 'Über uns', 'apptiva', 'monthly', 0.8, now()),
-    page('/kontakt', 'Kontakt', 'apptiva', 'monthly', 0.8, now()),
-    page('/media', 'Media', 'apptiva', 'monthly', 0.3, now()),
-    page('/seitenuebersicht', 'Alle Seiten', 'apptiva', 'weekly', 0.3, now()),
-    page('/projekte', 'Projekte', 'projekte', 'weekly', 0.8, now()),
+    page('/ueber-uns', 'Über uns', 'apptiva', 'monthly', 0.8),
+    page('/kontakt', 'Kontakt', 'apptiva', 'monthly', 0.8),
+    page('/media', 'Media', 'apptiva', 'monthly', 0.3),
+    page('/seitenuebersicht', 'Alle Seiten', 'apptiva', 'weekly', 0.3),
+    page('/projekte', 'Projekte', 'projekte', 'weekly', 0.8),
     page('/projekte/chatbots', 'Chatbots', 'projekte', 'weekly', 0.8),
     page(
       '/projekte/development',
@@ -86,27 +84,19 @@ export function buildSitePages(data: SitePageData): SitePage[] {
       'weekly',
       0.8
     ),
-    page('/wissen', 'Wissen', 'wissen', 'weekly', 0.5, now()),
-    page('/faq', 'Häufige Fragen', 'wissen', 'weekly', 0.5, now()),
-    page('/blog', 'Blog', 'blog', 'daily', 0.5, now()),
-    page(
-      '/apptiva-lernt',
-      'Apptiva lernt',
-      'apptiva-lernt',
-      'weekly',
-      0.5,
-      now()
-    ),
-    page('/glossar', 'Glossar', 'glossar', 'weekly', 0.5, now()),
-    page('/forumsangebot', 'Forumsangebot', 'angebot', 'monthly', 0.5, now()),
-    page('/impressum', 'Impressum', 'rechtliches', 'monthly', 0.3, now()),
+    page('/wissen', 'Wissen', 'wissen', 'weekly', 0.5),
+    page('/faq', 'Häufige Fragen', 'wissen', 'weekly', 0.5),
+    page('/blog', 'Blog', 'blog', 'daily', 0.5),
+    page('/apptiva-lernt', 'Apptiva lernt', 'apptiva-lernt', 'weekly', 0.5),
+    page('/glossar', 'Glossar', 'glossar', 'weekly', 0.5),
+    page('/forumsangebot', 'Forumsangebot', 'angebot', 'monthly', 0.5),
+    page('/impressum', 'Impressum', 'rechtliches', 'monthly', 0.3),
     page(
       '/datenschutzerklaerung',
       'Datenschutzerklärung',
       'rechtliches',
       'monthly',
-      0.3,
-      now()
+      0.3
     ),
     {
       path: '/tracking',
@@ -236,15 +226,13 @@ function page(
   title: string,
   group: SitePageGroup,
   changeFrequency: SitemapFrequency,
-  priority: number,
-  lastModified?: Date
+  priority: number
 ): SitePage {
   return {
     path,
     title,
     group,
     sitemap: {
-      ...(lastModified ? { lastModified } : {}),
       changeFrequency,
       priority,
     },
