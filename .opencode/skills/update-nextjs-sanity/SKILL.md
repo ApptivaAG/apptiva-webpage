@@ -25,16 +25,7 @@ pnpm tsc --noEmit
 pnpm run vulns              # Post-update scan
 ```
 
-### 3. Docker Build Test
-
-```bash
-./docker-test.sh
-```
-
-Builds and runs the Docker image locally with environment variables from `.env.local`.
-Tests the production build in a containerized environment.
-
-### 4. Sanity Schema Validation
+### 3. Sanity Schema Validation
 
 ```bash
 pnpm tsc --noEmit src/sanity/schemas/**/*.ts

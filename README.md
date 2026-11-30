@@ -33,7 +33,9 @@ To learn more about Next.js, take a look at the following resources:
 
 The production site is hosted on our Coolify server at [https://apptiva.ch](https://apptiva.ch).
 
-On every push to the `master` branch, a Docker image is built via [GitHub Actions](.github/workflows/) and pushed to GitHub Container Registry. A webhook on Coolify then pulls the latest image and redeploys the service.
+On every push to the `master` branch, the repository webhook triggers Coolify to build the webpage from source on the server and deploy it. GitHub Actions does not build or publish a Docker image.
+
+Coolify uses the existing `pnpm build` and `pnpm start` commands with Next.js standalone output. Configure the required build-time and runtime environment variables in Coolify, including `NEXT_PUBLIC_*` values needed during the build.
 
 ## Contact form spam check
 
