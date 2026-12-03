@@ -33,9 +33,9 @@ overrides:
 minimumReleaseAgeExclude:
   - resend@6.18.1
   - adm-zip@0.6.0 || 0.6.1
-  - '@next/swc-linux-arm64-gnu@16.3.3'
-  - '@next/swc-win32-x64-msvc@16.3.3'
-  - next@16.3.3 || 16.3.6
+  - "@next/swc-linux-arm64-gnu@16.3.3 || 16.5.0"
+  - "@next/swc-win32-x64-msvc@16.3.3 || 16.5.0"
+  - next@16.3.3 || 16.3.6 || 16.5.0
   - qs@6.15.4 || 6.16.0
   - sharp@0.35.4 || 0.35.5
   - '@rolldown/binding-openharmony-arm64@1.2.8'
@@ -49,3 +49,11 @@ minimumReleaseAgeExclude:
   - zod@4.6.6
   - "@sanity/orderable-document-list@2.0.32"
   - sanity-plugin-utils@2.0.26
+  - "@next/env@16.5.0"
+  - "@next/mdx@16.5.0"
+  - "@next/swc-darwin-arm64@16.5.0"
+  - "@next/swc-darwin-x64@16.5.0"
+  - "@next/swc-linux-arm64-musl@16.5.0"
+  - "@next/swc-linux-x64-gnu@16.5.0"
+  - "@next/swc-linux-x64-musl@16.5.0"
+  - "@next/swc-win32-arm64-msvc@16.5.0"
