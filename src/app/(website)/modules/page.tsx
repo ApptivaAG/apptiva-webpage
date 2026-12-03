@@ -12,6 +12,7 @@ export default async function ModulesPage() {
   const { isEnabled } = await draftMode()
   const { published, draft } = await load(homepageQuery, isEnabled, undefined, [
     'homepage',
+    'person',
   ])
 
   const homepage = isEnabled ? draft.data : published

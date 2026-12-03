@@ -35,20 +35,17 @@ minimumReleaseAgeExclude:
   - adm-zip@0.6.0 || 0.6.1
   - '@next/swc-linux-arm64-gnu@16.3.3'
   - '@next/swc-win32-x64-msvc@16.3.3'
-  - next@16.3.3
+  - next@16.3.3 || 16.3.6
   - qs@6.15.4 || 6.16.0
-  - sharp@0.35.4
+  - sharp@0.35.4 || 0.35.5
   - '@rolldown/binding-openharmony-arm64@1.2.8'
-  - smol-toml@1.7.1
+  - smol-toml@1.7.1 || 1.8.1
   - fast-uri@3.1.8
-  - brace-expansion@5.0.12
-  - brace-expansion@5.0.11
-  - brace-expansion@5.0.10
-  - next@16.3.6
+  - brace-expansion@5.0.10 || 5.0.11 || 5.0.12
   - dompurify@3.4.16
   - braces@3.0.4
-  - smol-toml@1.8.1
   - source-map-js@1.2.2
   - postcss-selector-parser@7.1.6
-  - sharp@0.35.5
   - zod@4.6.6
+  - "@sanity/orderable-document-list@2.0.32"
+  - sanity-plugin-utils@2.0.26

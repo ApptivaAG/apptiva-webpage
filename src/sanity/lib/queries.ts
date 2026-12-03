@@ -144,9 +144,17 @@ const PersonSelection = {
     })
     .nullable(),
 }
-export const Persons = q('*')
-  .filterByType('person')
-  .filter('active == true')
+const ActivePersons = q('*').filterByType('person').filter('active == true')
+
+export const Persons = ActivePersons.project(PersonSelection)
+
+export const TeamPersons = ActivePersons
+  // Unranked legacy people retain contact-first order until ranks are initialized.
+  // Ranked people always follow editorial order; unranked imports go last.
+  .order(
+    'coalesce(orderRank, select(defined(contact) => "zz0", "zz1")) asc',
+    '_id asc'
+  )
   .project(PersonSelection)
 
 export const ContentAuthors = q(
@@ -234,7 +242,10 @@ const Modules = q('modules')
     projects: Projects,
     faqs: FAQs,
     prices: Prices,
-    persons: Persons,
+    persons: q.raw(
+      `select(type == "team" => ${TeamPersons.query}, ${Persons.query})`,
+      (data) => Persons.parse(data)
+    ),
     quotetext: q.contentBlocks().optional(),
     hint: q.string().optional(),
     calStyle: q.string().optional(),
