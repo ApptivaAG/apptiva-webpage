@@ -124,7 +124,7 @@ export default function Footer({ initialYear }: { initialYear: number }) {
                     alt="Swiss Made Software"
                   ></Image>
                 </Link>
-                <Link href={'https://www.berufsbildungplus.ch/'}>
+                <Link href={'https://www.berufsbildung-schweiz.ch/'}>
                   <Image
                     src={lbv}
                     className="w-28 mix-blend-luminosity"
