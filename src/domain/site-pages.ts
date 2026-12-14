@@ -37,6 +37,7 @@ type SitemapFrequency = NonNullable<
 export type SitePage = {
   path: `/${string}`
   title: string
+  description?: string
   group: SitePageGroup
   sitemap?: {
     lastModified?: Date
@@ -120,6 +121,10 @@ export function buildSitePages(data: SitePageData): SitePage[] {
     pages.push({
       path,
       title: title ?? fallbackTitle(service.slug),
+      description: firstLabel(
+        service.header?.meta?.description,
+        service.header?.lead
+      ),
       group: 'angebot',
       sitemap: {
         lastModified: new Date(service._updatedAt),
@@ -136,6 +141,7 @@ export function buildSitePages(data: SitePageData): SitePage[] {
       title:
         firstLabel(project.projectName, project.meta?.title) ??
         fallbackTitle(project.slug),
+      description: firstLabel(project.meta?.description, project.description),
       group: 'projekte',
       sitemap: {
         lastModified: new Date(project._updatedAt),
@@ -151,6 +157,7 @@ export function buildSitePages(data: SitePageData): SitePage[] {
     pages.push({
       path: `/${group}/${post.slug}`,
       title: firstLabel(post.title) ?? fallbackTitle(post.slug),
+      description: firstLabel(post.meta?.description, post.description),
       group,
       sitemap: {
         lastModified: new Date(post.publishDate),
@@ -170,6 +177,11 @@ export function buildSitePages(data: SitePageData): SitePage[] {
     pages.push({
       path: `/glossar/${glossaryEntry.slug}`,
       title: title ?? fallbackTitle(glossaryEntry.slug),
+      description: firstLabel(
+        glossaryEntry.header?.meta?.description,
+        glossaryEntry.header?.lead,
+        glossaryEntry.summary ? titleToString(glossaryEntry.summary) : undefined
+      ),
       group: 'glossar',
       sitemap: {
         lastModified: new Date(glossaryEntry._updatedAt),
@@ -184,6 +196,12 @@ export function buildSitePages(data: SitePageData): SitePage[] {
     pages.push({
       path: `/autoren/${author.slug}`,
       title: firstLabel(author.personName) ?? fallbackTitle(author.slug),
+      description: firstLabel(
+        author.authorProfile?.meta?.description,
+        author.authorProfile?.headline,
+        author.authorProfile?.introduction,
+        author.role
+      ),
       group: 'autoren',
       sitemap: {
         lastModified: new Date(author._updatedAt),

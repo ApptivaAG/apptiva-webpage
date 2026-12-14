@@ -129,6 +129,7 @@ const pageDescriptions: Record<string, string> = {
 function describe(sitePage: SitePage) {
   return (
     pageDescriptions[sitePage.path] ??
+    sitePage.description ??
     groupInfo[sitePage.group]?.pageDescription
   )
 }
@@ -198,7 +199,7 @@ export default async function SitePagesOverview() {
                   <span className="text-primary block font-semibold">
                     {sitePage.title}
                   </span>
-                  <span className="block text-sm text-primary/80">
+                  <span className="line-clamp-2 block text-sm text-primary/80">
                     {describe(sitePage)}
                   </span>
                 </span>

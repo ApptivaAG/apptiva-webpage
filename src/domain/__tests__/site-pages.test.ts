@@ -187,6 +187,73 @@ describe('site page inventory', () => {
     expect(authorProfilesQuery.query).toContain('personName')
   })
 
+  it('takes short descriptions from existing CMS fields', () => {
+    const pages = buildSitePages(
+      data({
+        services: [
+          {
+            slug: 'meta',
+            _updatedAt: updated,
+            header: {
+              title: 'Mit Meta',
+              lead: 'Lead',
+              meta: { description: ' Meta-Beschreibung ' },
+            },
+            subPageOf: null,
+          },
+          {
+            slug: 'lead',
+            _updatedAt: updated,
+            header: { title: 'Nur Lead', lead: 'Lead-Text', meta: null },
+            subPageOf: null,
+          },
+        ] as unknown as SitePageData['services'],
+        projects: [
+          {
+            slug: 'projekt',
+            _updatedAt: updated,
+            projectName: 'Projekt',
+            description: 'Projektbeschreibung',
+            meta: { description: '' },
+          },
+        ] as unknown as SitePageData['projects'],
+        glossary: [
+          {
+            slug: 'begriff',
+            _updatedAt: updated,
+            content: [],
+            header: { title: 'Begriff', lead: '' },
+            summary: [{ children: [{ text: 'Kurz ' }, { text: 'erklärt' }] }],
+          },
+        ] as unknown as SitePageData['glossary'],
+        authors: [
+          {
+            slug: 'person',
+            _updatedAt: updated,
+            personName: 'Person',
+            role: 'Entwickler',
+            authorProfile: { headline: 'Schreibt über KI', meta: null },
+          },
+        ] as unknown as SitePageData['authors'],
+      })
+    )
+
+    expect(findPage(pages, '/angebot/meta')?.description).toBe(
+      'Meta-Beschreibung'
+    )
+    expect(findPage(pages, '/angebot/lead')?.description).toBe('Lead-Text')
+    expect(findPage(pages, '/projekte/projekt')?.description).toBe(
+      'Projektbeschreibung'
+    )
+    expect(findPage(pages, '/glossar/begriff')?.description).toBe(
+      'Kurz erklärt'
+    )
+    expect(findPage(pages, '/autoren/person')?.description).toBe(
+      'Schreibt über KI'
+    )
+    expect(findPage(pages, '/projekte/chatbots')?.description).toBeUndefined()
+  })
+
   it('handles rich-text labels, blank titles, and slug fallbacks', () => {
     const pages = buildSitePages(
       data({

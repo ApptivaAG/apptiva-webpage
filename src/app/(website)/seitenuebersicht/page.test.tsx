@@ -27,7 +27,12 @@ describe('site pages overview', () => {
       { path: '/kontakt', title: 'Kontakt', group: 'apptiva' },
       { path: '/', title: 'Apptiva', group: 'apptiva' },
       { path: '/angebote/z', title: 'Zweite Seite', group: 'angebot' },
-      { path: '/angebote/a', title: 'Erste Seite', group: 'angebot' },
+      {
+        path: '/angebote/a',
+        title: 'Erste Seite',
+        description: 'Text aus dem CMS',
+        group: 'angebot',
+      },
       { path: '/faq', title: 'Fragen', group: 'wissen' },
     ])
 
@@ -57,7 +62,7 @@ describe('site pages overview', () => {
         .getAllByRole('link')
         .map((link) => [link.getAttribute('href'), link.textContent])
     ).toEqual([
-      ['/angebote/a', expect.stringMatching(/^Erste Seite.+/)],
+      ['/angebote/a', 'Erste SeiteText aus dem CMS'],
       ['/angebote/z', expect.stringMatching(/^Zweite Seite.+/)],
     ])
     expect(screen.queryByRole('heading', { name: 'Blog' })).toBeNull()

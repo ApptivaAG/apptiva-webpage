@@ -92,4 +92,14 @@ export const authorProfilesQuery = q('*')
     slug: Slug,
     _updatedAt: q.string(),
     personName: q.string(),
+    role: q.string().optional(),
+    authorProfile: q('authorProfile')
+      .project({
+        headline: q.string().optional(),
+        introduction: q.string().optional(),
+        meta: q('meta')
+          .project({ description: q.string().optional() })
+          .nullable(),
+      })
+      .nullable(),
   })
