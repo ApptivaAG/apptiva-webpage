@@ -35,10 +35,11 @@ export function BlogTeaser(props: {
           className="text-xl font-bold leading-5"
           dangerouslySetInnerHTML={{ __html: post.title }}
         />
-        <div className="mb-6 flex-1">
-          <p className="line-clamp-5 leading-[1.1]">{post.description}</p>
-        </div>
-        <Link className="self-end" href={`/${props.parentSlug}/${slug}`}>
+        <p className="line-clamp-5 leading-tight">{post.description}</p>
+        <Link
+          className="-mt-2 self-end font-bold"
+          href={`/${props.parentSlug}/${slug}`}
+        >
           <UnderlineForLink>Zum Artikel&ensp;→</UnderlineForLink>
         </Link>
       </div>

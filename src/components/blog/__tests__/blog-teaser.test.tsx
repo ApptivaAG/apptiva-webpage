@@ -29,7 +29,7 @@ describe('BlogTeaser', () => {
     { intent: 'dark', parentSlug: 'blog' },
     { intent: 'dark', parentSlug: 'apptiva-lernt' },
   ] as const)(
-    'uses compact excerpt spacing for $intent cards in /$parentSlug',
+    'uses readable excerpt spacing and keeps the link directly after it for $intent cards in /$parentSlug',
     ({ intent, parentSlug }) => {
       const { container } = render(
         <BlogTeaser
@@ -41,12 +41,14 @@ describe('BlogTeaser', () => {
       )
 
       const excerpt = screen.getByText(post.description)
-      expect(excerpt).toHaveClass('line-clamp-5', 'leading-snug')
+      expect(excerpt).toHaveClass('line-clamp-5', 'leading-tight')
+      expect(excerpt).not.toHaveClass('flex-1', 'mb-6')
       expect(screen.getByText(post.title)).toHaveClass('leading-5')
-      expect(screen.getByRole('link', { name: /Zum Artikel/ })).toHaveAttribute(
-        'href',
-        `/${parentSlug}/${post.slug}`
-      )
+      const articleLink = screen.getByRole('link', { name: /Zum Artikel/ })
+      expect(articleLink).toHaveClass('-mt-2', 'font-bold')
+      expect(excerpt.nextElementSibling).toBe(articleLink)
+      expect(excerpt.parentElement).toHaveClass('gap-4')
+      expect(articleLink).toHaveAttribute('href', `/${parentSlug}/${post.slug}`)
       expect(container.firstElementChild).toHaveClass(
         intent === 'light' ? 'bg-base-white' : 'bg-primary'
       )
