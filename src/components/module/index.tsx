@@ -7,6 +7,7 @@ import FAQs from './faqs'
 import GoogleReviews from './google-reviews'
 import GoogleReviewsPreview from './google-reviews-preview'
 import Image from './image'
+import ModulePreviewBoundary from './preview-boundary'
 import Prices from './prices'
 import ProjectModule from './project-module'
 import Quote from './quote'
@@ -15,13 +16,25 @@ import Team from './team'
 import TestChatbotFree from './test-chatbot-free'
 import Text from './text'
 
-export default function Module(props: {
+type ModuleProps = {
   module: ModuleData
   customers: React.ReactNode
   testimonials: React.ReactNode
   partners: React.ReactNode
   isDraftMode?: boolean
-}) {
+}
+
+export default function Module(props: ModuleProps) {
+  return props.isDraftMode ? (
+    <ModulePreviewBoundary module={props.module}>
+      <ModuleContent {...props} />
+    </ModulePreviewBoundary>
+  ) : (
+    <ModuleContent {...props} />
+  )
+}
+
+function ModuleContent(props: ModuleProps) {
   const { module } = props
 
   switch (module.type) {

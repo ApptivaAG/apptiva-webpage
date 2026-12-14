@@ -1,12 +1,5 @@
 'use server'
 
-import client from '@mailchimp/mailchimp_marketing'
-
-client.setConfig({
-  apiKey: process.env.MAIL_CHIMP_API_KEY,
-  server: 'us13',
-})
-
 type FormState =
   | {
       state: 'idle'
@@ -25,10 +18,11 @@ export async function subscribeToNewsletter(
   currentState: FormState,
   formData: FormData
 ): Promise<FormState> {
-  const email = formData.get('email') as string
-  const name = formData.get('name') as string
+  const email = formData.get('email')
+  const nameField = formData.get('name')
+  const name = typeof nameField === 'string' ? nameField : undefined
 
-  if (!email) {
+  if (typeof email !== 'string' || !email) {
     return {
       state: 'error',
       error: 'Bitte die E-Mail-Adresse eintragen.',
@@ -44,17 +38,39 @@ export async function subscribeToNewsletter(
     : {}
 
   try {
-    const response = await client.lists.setListMember('9612e94e98', email, {
-      email_address: email,
-      status_if_new: 'subscribed',
-      ...additionalFields,
-    })
+    const apiKey = process.env.MAIL_CHIMP_API_KEY
+    if (!apiKey) throw new Error('Mailchimp API key is not configured')
 
-    if (response.status === 'subscribed') {
+    const response = await fetch(
+      `https://us13.api.mailchimp.com/3.0/lists/9612e94e98/members/${encodeURIComponent(email)}`,
+      {
+        method: 'PUT',
+        headers: {
+          Authorization: `Basic ${Buffer.from(`apikey:${apiKey}`).toString('base64')}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email_address: email,
+          status_if_new: 'subscribed',
+          ...additionalFields,
+        }),
+        // Never forward the API key to a redirect target.
+        redirect: 'error',
+        cache: 'no-store',
+        signal: AbortSignal.timeout(10_000),
+      }
+    )
+
+    if (!response.ok) {
+      throw new Error(`Mailchimp request failed with status ${response.status}`)
+    }
+
+    const member = await response.json()
+    if (member.status === 'subscribed') {
       return { state: 'success', email, name } as const
     }
 
-    console.error('Error subscribing to newsletter: ', response)
+    console.error('Mailchimp did not subscribe the newsletter member')
   } catch (error) {
     console.error('Error subscribing to newsletter: ', error)
   }

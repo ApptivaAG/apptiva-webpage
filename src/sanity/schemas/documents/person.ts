@@ -1,3 +1,7 @@
+import {
+  orderRankField,
+  orderRankOrdering,
+} from '@sanity/orderable-document-list'
 import { defineArrayMember, defineField, defineType } from 'sanity'
 import StatusSwitch from '@/sanity/components/active-switch'
 
@@ -5,11 +9,20 @@ export default defineType({
   name: 'person',
   title: 'Person',
   type: 'document',
+  orderings: [orderRankOrdering],
+  preview: {
+    select: {
+      title: 'personName',
+      subtitle: 'role',
+      media: 'image',
+    },
+  },
   groups: [
     { name: 'person', title: 'Person', default: true },
     { name: 'profile', title: 'Autorenprofil' },
   ],
   fields: [
+    orderRankField({ type: 'person', newItemPosition: 'after' }),
     defineField({
       name: 'active',
       title: 'Status',

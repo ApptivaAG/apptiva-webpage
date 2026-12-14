@@ -46,7 +46,7 @@ export default function ContactPerson(props: {
                 alt="Apptiva Logo Icon"
                 className="absolute inset-y-0 size-[20rem] object-cover md:size-[26rem]"
               />
-              {props.person.imageWithoutBackground && (
+              {props.person.imageWithoutBackground?.asset && (
                 <SanityImage
                   src={urlForImage(props.person.imageWithoutBackground).url()}
                   alt="Kontakt"

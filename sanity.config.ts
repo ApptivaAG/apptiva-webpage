@@ -4,12 +4,13 @@
 
 import { StreamLanguage } from '@codemirror/language'
 import { codeInput } from '@sanity/code-input'
+import { orderableDocumentListDeskItem } from '@sanity/orderable-document-list'
 import { visionTool } from '@sanity/vision'
 import { FaAddressCard, FaHome, FaNewspaper } from 'react-icons/fa'
 import { defineConfig } from 'sanity'
-import { media } from 'sanity-plugin-media'
 import { presentationTool } from 'sanity/presentation'
 import { structureTool } from 'sanity/structure'
+import { media } from 'sanity-plugin-media'
 import { apiVersion, dataset, projectId } from './src/sanity/env'
 import { schema } from './src/sanity/schema'
 import { blogStatsTool } from './src/sanity/tools/blog-stats'
@@ -22,7 +23,7 @@ export default defineConfig({
   schema,
   plugins: [
     structureTool({
-      structure: (S) =>
+      structure: (S, context) =>
         S.list()
           .title('Content')
           .items([
@@ -54,10 +55,22 @@ export default defineConfig({
               )
               .icon(FaNewspaper),
 
-            // List out the rest of the document types, but filter out the singleton types
+            orderableDocumentListDeskItem({
+              type: 'person',
+              id: 'team-order',
+              title: 'Team',
+              createIntent: true,
+              S,
+              // Always include both copies so dragging also updates existing drafts.
+              context: Object.assign({}, context, {
+                perspectiveStack: ['drafts'],
+              }),
+            }),
+
+            // Exclude singleton types and people, which use the sortable list above.
             ...S.documentTypeListItems().filter(
               (listItem) =>
-                !['homepage', 'about-page', 'media-page'].includes(
+                !['homepage', 'about-page', 'media-page', 'person'].includes(
                   String(listItem.getId())
                 )
             ),

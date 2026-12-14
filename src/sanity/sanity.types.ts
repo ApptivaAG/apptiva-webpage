@@ -641,6 +641,7 @@ export type Person = {
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
+  orderRank?: string;
   active?: boolean;
   personName?: string;
   slug?: Slug;

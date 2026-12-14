@@ -23,32 +23,43 @@ overrides:
   jsdom: "27.3.0"
   next@>=16.0.0 <16.3.3: ^16.3.3
   smol-toml@<=1.7.0: ^1.7.1
-  undici: ">=8.12.4"
+  undici: "^8.14.1"
+  domutils@<4.1.0: ^4.1.0
   adm-zip: ">=0.6.1"
   next@>=16.2.0 <16.3.6: ^16.3.6
   fast-uri@>=3.0.0 <3.1.9: ^3.1.9
   postcss-selector-parser@<7.1.6: ^7.1.6
   zod@<4.6.6: ^4.6.6
+  ws@>=8.0.0 <8.23.0: ^8.23.1
+  glob@<=14.0.5: ^14.0.6
+  minimatch@>=7.0.0 <11.0.1: ^11.0.1
+  minimatch@>=7.4.0 <=11.0.7: ^11.0.8
+  tar@<8.0.2: ^8.0.2
 
 minimumReleaseAgeExclude:
   - resend@6.18.1
   - adm-zip@0.6.0 || 0.6.1
-  - '@next/swc-linux-arm64-gnu@16.3.3'
-  - '@next/swc-win32-x64-msvc@16.3.3'
-  - next@16.3.3
+  - "@next/swc-linux-arm64-gnu@16.3.3 || 16.5.0"
+  - "@next/swc-win32-x64-msvc@16.3.3 || 16.5.0"
+  - next@16.3.3 || 16.3.6 || 16.5.0
   - qs@6.15.4 || 6.16.0
-  - sharp@0.35.4
+  - sharp@0.35.4 || 0.35.5
   - '@rolldown/binding-openharmony-arm64@1.2.8'
-  - smol-toml@1.7.1
+  - smol-toml@1.7.1 || 1.8.1
   - fast-uri@3.1.8
-  - brace-expansion@5.0.12
-  - brace-expansion@5.0.11
-  - brace-expansion@5.0.10
-  - next@16.3.6
+  - brace-expansion@5.0.10 || 5.0.11 || 5.0.12
   - dompurify@3.4.16
   - braces@3.0.4
-  - smol-toml@1.8.1
   - source-map-js@1.2.2
   - postcss-selector-parser@7.1.6
-  - sharp@0.35.5
   - zod@4.6.6
+  - "@sanity/orderable-document-list@2.0.32"
+  - sanity-plugin-utils@2.0.26
+  - "@next/env@16.5.0"
+  - "@next/mdx@16.5.0"
+  - "@next/swc-darwin-arm64@16.5.0"
+  - "@next/swc-darwin-x64@16.5.0"
+  - "@next/swc-linux-arm64-musl@16.5.0"
+  - "@next/swc-linux-x64-gnu@16.5.0"
+  - "@next/swc-linux-x64-musl@16.5.0"
+  - "@next/swc-win32-arm64-msvc@16.5.0"
