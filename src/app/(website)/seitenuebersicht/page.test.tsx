@@ -34,7 +34,10 @@ describe('site pages overview', () => {
     render(await SitePagesOverview())
 
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Alle Seiten' })
+      screen.getByRole('heading', {
+        level: 1,
+        name: 'Alles von Apptiva auf einen Blick',
+      })
     ).toBeTruthy()
     expect(
       screen
@@ -42,18 +45,20 @@ describe('site pages overview', () => {
         .map((heading) => heading.textContent)
     ).toEqual(['Apptiva', 'Angebot', 'Wissen'])
 
-    const offerGroup = screen.getByRole('heading', {
-      level: 2,
-      name: 'Angebot',
-    }).parentElement
+    const offerGroup = screen
+      .getByRole('heading', {
+        level: 2,
+        name: 'Angebot',
+      })
+      .closest('section')
     expect(offerGroup).not.toBeNull()
     expect(
       within(offerGroup as HTMLElement)
         .getAllByRole('link')
-        .map((link) => [link.textContent, link.getAttribute('href')])
+        .map((link) => [link.getAttribute('href'), link.textContent])
     ).toEqual([
-      ['Erste Seite', '/angebote/a'],
-      ['Zweite Seite', '/angebote/z'],
+      ['/angebote/a', expect.stringMatching(/^Erste Seite.+/)],
+      ['/angebote/z', expect.stringMatching(/^Zweite Seite.+/)],
     ])
     expect(screen.queryByRole('heading', { name: 'Blog' })).toBeNull()
   })
