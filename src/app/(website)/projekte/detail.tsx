@@ -4,7 +4,9 @@ import Heading from '@/components/heading'
 import ProjectArticleSchema from '@/components/project-article-schema'
 import ProjectPortableText from '@/components/project-portable-text'
 import SanityImage from '@/components/sanity-image'
+import UnderlineForLink from '@/components/ui/underline-for-link'
 import { urlForImage } from '@/sanity/lib/image'
+import Link from 'next/link'
 import { type Category, projectPath } from './category'
 import { ProjectBySlugQueryData } from './types'
 
@@ -113,7 +115,18 @@ export default function ProjectDetail(props: {
           {project.contactPerson && (
             <>
               <p>Kontaktperson</p>
-              <div>{project.contactPerson.personName}</div>
+              <div>
+                {project.contactPerson.hasAuthorProfile &&
+                project.contactPerson.slug ? (
+                  <Link href={`/autoren/${project.contactPerson.slug}`}>
+                    <UnderlineForLink>
+                      {project.contactPerson.personName}
+                    </UnderlineForLink>
+                  </Link>
+                ) : (
+                  project.contactPerson.personName
+                )}
+              </div>
             </>
           )}
           {(project.customerRef?.customerName || project.customer) && (
