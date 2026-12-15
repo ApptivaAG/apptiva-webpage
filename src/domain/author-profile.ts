@@ -63,7 +63,7 @@ export const authorProfileQuery = q('*')
       .filter(
         'select(count(authors) > 0 => ^._id in authors[]._ref, author._ref == ^._id) && defined(slug.current)'
       )
-      .order('publishedAt desc')
+      .order('coalesce(publishedAt, _createdAt) desc')
       .project({
         _id: q.string(),
         slug: Slug,
