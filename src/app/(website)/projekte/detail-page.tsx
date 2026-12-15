@@ -11,9 +11,10 @@ export async function projectMetadata(
   slug: string,
   category: Category
 ): Promise<Metadata> {
+  const { isEnabled } = await draftMode()
   const { published: project } = await load(
     projectBySlugQuery,
-    false,
+    isEnabled,
     { slug },
     ['project']
   )
@@ -51,7 +52,7 @@ export async function ProjectPage({
     ['project', params.slug]
   )
 
-  if (!isEnabled && (!published || !matchesCategory(published, category))) {
+  if (!published || !matchesCategory(published, category)) {
     notFound()
   }
 
