@@ -1,5 +1,5 @@
-import React from 'react'
 import { cn } from '@/utils/cn'
+import React from 'react'
 
 type Level = 1 | 2 | 3 | 4 | 5 | 6
 
@@ -33,7 +33,7 @@ export default function Heading(
     {
       className: cn(
         getClassNameByLevel(props.size ?? props.level),
-        'font-bold text-balance whitespace-break-spaces',
+        'font-bold text-balance whitespace-break-spaces hyphens-auto break-words',
         props.className
       ),
     },
