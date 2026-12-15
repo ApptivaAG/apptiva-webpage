@@ -40,17 +40,17 @@ export default function ContactPerson(props: {
       >
         {props.person ? (
           <div className="content middle-grid gap-y-8">
-            <div className="relative col-left size-[20rem] max-lg:m-auto md:size-[26rem]">
+            <div className="relative col-left mx-auto aspect-square w-full max-w-[20rem] lg:max-w-[26rem]">
               <Image
                 src={LogoIcon}
                 alt="Apptiva Logo Icon"
-                className="absolute inset-y-0 size-[20rem] object-cover md:size-[26rem]"
+                className="absolute inset-0 size-full object-cover"
               />
               {props.person.imageWithoutBackground?.asset && (
                 <SanityImage
                   src={urlForImage(props.person.imageWithoutBackground).url()}
                   alt="Kontakt"
-                  className="absolute left-7 top-[-2.7rem] h-[21rem] w-[16.5rem] rounded-b-[2.1rem] object-cover md:left-9 md:top-[-3.25rem] md:h-[27rem] md:w-[21.5rem] md:rounded-b-[2.75rem]"
+                  className="absolute left-[8.75%] top-[-13.5%] h-[105%] w-[82.5%] rounded-b-[2.1rem] object-cover md:rounded-b-[2.75rem]"
                   sizes="360px"
                   width={360}
                   height={360}

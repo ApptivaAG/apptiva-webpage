@@ -189,10 +189,15 @@ export const navbarData: NavbarItem[] = [
 ]
 
 const Navbar = () => (
-  <div className="fixed z-50 w-full p-4">
-    <div className="flex items-center justify-between rounded-md bg-primary/80 px-8 py-6 text-base-white backdrop-blur-[6px]">
+  <div className="fixed z-50 w-full p-2 sm:p-3 lg:p-4">
+    <div className="flex items-center justify-between rounded-md bg-primary/80 px-4 py-3 text-base-white backdrop-blur-[6px] sm:px-6 sm:py-4 lg:px-8 lg:py-6">
       <NextLink href={'/'}>
-        <Image priority src={apptivaLogo} alt="Apptiva Logo" className="w-32" />
+        <Image
+          priority
+          src={apptivaLogo}
+          alt="Apptiva Logo"
+          className="w-28 sm:w-32"
+        />
       </NextLink>
 
       <MainNav />

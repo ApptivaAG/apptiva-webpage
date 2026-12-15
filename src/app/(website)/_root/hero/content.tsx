@@ -11,7 +11,7 @@ export default function Content(props: {
   }
   return (
     <>
-      <div className="content relative">
+      <div className="content relative pt-12 md:pt-32">
         <StyledPortableText content={content} isHero className="" />
         <ChatInput
           mode="inline-input"

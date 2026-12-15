@@ -4,8 +4,8 @@ import Image from 'next/image'
 import * as React from 'react'
 import apptivaLogo from './logo.svg'
 import { MediaLink, MobileLink, SimpleLink, SubMenu } from './mobile-nav-items'
-import { navbarData } from './Navbar'
 import navBurger from './nav-burger.svg'
+import { navbarData } from './Navbar'
 import { Accordion, AccordionContent, AccordionItem } from './ui/accordion'
 import Button from './ui/button'
 import { Sheet, SheetContent, SheetTrigger } from './ui/sheet'
@@ -16,12 +16,13 @@ const MobileNav = () => {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Image
-          priority
-          src={navBurger}
-          alt="Toggle Menu"
-          className="w-10 lg:hidden"
-        />
+        <button
+          type="button"
+          aria-label="Menü öffnen"
+          className="flex size-11 items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary lg:hidden"
+        >
+          <Image priority src={navBurger} alt="" className="size-8" />
+        </button>
       </SheetTrigger>
 
       <SheetContent side="right">
