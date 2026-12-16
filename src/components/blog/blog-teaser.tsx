@@ -1,8 +1,8 @@
-import Link from 'next/link'
 import SanityImage from '@/components/sanity-image'
 import { Card } from '@/components/ui/card'
 import { CmsBlog } from '@/domain/types'
 import { cn } from '@/utils/cn'
+import Link from 'next/link'
 import UnderlineForLink from '../ui/underline-for-link'
 
 export function BlogTeaser(props: {
@@ -37,7 +37,7 @@ export function BlogTeaser(props: {
         />
         <p className="line-clamp-5 leading-tight">{post.description}</p>
         <Link
-          className="-mt-2 self-end font-bold"
+          className="-mb-2 -mt-4 self-end py-2 font-bold"
           href={`/${props.parentSlug}/${slug}`}
         >
           <UnderlineForLink>Zum Artikel&ensp;→</UnderlineForLink>

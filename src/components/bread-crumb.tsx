@@ -1,6 +1,6 @@
+import { cn } from '@/utils/cn'
 import Link from 'next/link'
 import React from 'react'
-import { cn } from '@/utils/cn'
 import UnderlineForLink from './ui/underline-for-link'
 
 export default function BreadCrumb(props: {
@@ -20,7 +20,10 @@ export default function BreadCrumb(props: {
             )}
             <li>
               {link.href && index + 1 !== links.length ? (
-                <Link href={link.href} className={'opacity-40'}>
+                <Link
+                  href={link.href}
+                  className="-my-3 inline-block py-3 opacity-40"
+                >
                   <UnderlineForLink>
                     <span dangerouslySetInnerHTML={{ __html: link.name }} />
                   </UnderlineForLink>
