@@ -33,7 +33,7 @@ export default function Heading(
     {
       className: cn(
         getClassNameByLevel(props.size ?? props.level),
-        'font-bold text-balance whitespace-break-spaces hyphens-auto break-words',
+        'font-bold text-balance whitespace-break-spaces break-words',
         props.className
       ),
     },
