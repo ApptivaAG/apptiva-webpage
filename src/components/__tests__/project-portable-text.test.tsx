@@ -15,6 +15,51 @@ vi.mock('@/components/sanity-image', () => ({
   }) => <img alt={image.alt} className={className} data-size={size} />,
 }))
 
+describe('project quotes', () => {
+  const quote = (spans: Array<{ text: string; marks: string[] }>) =>
+    [
+      {
+        _type: 'block',
+        _key: 'quote',
+        style: 'blockquote',
+        markDefs: [],
+        children: spans.map((span, index) => ({
+          _type: 'span',
+          _key: `span-${index}`,
+          ...span,
+        })),
+      },
+    ] as unknown as PortableText
+
+  it('renders the quote with name and role as a caption', () => {
+    render(
+      <ProjectPortableText
+        content={quote([
+          { text: 'Super gelöst!', marks: [] },
+          {
+            text: 'Yanick Fischer, Student der Hochschule Luzern',
+            marks: ['em'],
+          },
+        ])}
+      />
+    )
+
+    expect(screen.getByRole('figure')).toBeInTheDocument()
+    expect(screen.getByText(/Super gelöst!/).tagName).toBe('BLOCKQUOTE')
+    expect(screen.getByText('Yanick Fischer')).toHaveClass('font-bold')
+    expect(screen.getByText('Student der Hochschule Luzern')).toBeVisible()
+  })
+
+  it('keeps a plain blockquote when no source is given', () => {
+    render(
+      <ProjectPortableText content={quote([{ text: 'Nur Text', marks: [] }])} />
+    )
+
+    expect(screen.queryByRole('figure')).not.toBeInTheDocument()
+    expect(screen.getByText('Nur Text').closest('blockquote')).not.toBeNull()
+  })
+})
+
 describe('project inline images', () => {
   it('renders article-sized responsive images with a subtle border', () => {
     const content = [
