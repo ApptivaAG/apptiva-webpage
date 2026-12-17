@@ -20,6 +20,7 @@ const ProjectPortableText = ({
         return (
           <SanityImage
             image={value}
+            size="content"
             className="rounded-lg border border-primary/15"
           />
         )

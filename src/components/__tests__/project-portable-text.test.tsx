@@ -7,20 +7,25 @@ vi.mock('@/components/sanity-image', () => ({
   default: ({
     image,
     className,
+    size,
   }: {
     image: { alt?: string }
     className?: string
-  }) => <img alt={image.alt} className={className} />,
+    size?: string
+  }) => <img alt={image.alt} className={className} data-size={size} />,
 }))
 
 describe('project inline images', () => {
-  it('adds a subtle border and rounded corners', () => {
+  it('renders article-sized responsive images with a subtle border', () => {
     const content = [
       {
         _type: 'image',
         _key: 'screenshot',
         alt: 'Module selection screenshot',
-        asset: { _type: 'reference', _ref: 'image-screenshot-1200x800-png' },
+        asset: {
+          _type: 'reference',
+          _ref: 'image-cd85e78192b72e7b86670c0f709daca9c5b36fd1-2487x1679-png',
+        },
       },
     ] as unknown as PortableText
 
@@ -31,5 +36,6 @@ describe('project inline images', () => {
       'border',
       'border-primary/15'
     )
+    expect(screen.getByRole('img')).toHaveAttribute('data-size', 'content')
   })
 })
