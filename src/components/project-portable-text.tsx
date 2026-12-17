@@ -17,7 +17,12 @@ const ProjectPortableText = ({
   const components: PortableTextComponents = {
     types: {
       image: ({ value }) => {
-        return <SanityImage image={value} />
+        return (
+          <SanityImage
+            image={value}
+            className="rounded-lg border border-primary/15"
+          />
+        )
       },
       cta: (props: {
         value: {
