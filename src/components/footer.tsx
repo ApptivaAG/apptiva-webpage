@@ -112,7 +112,7 @@ export default function Footer({ initialYear }: { initialYear: number }) {
                   </li>
                 </ul>
               </div>
-              <div className="gap4 flex items-end space-y-5 lg:flex-col lg:items-center">
+              <div className="gap4 flex items-end space-y-12 lg:flex-col lg:items-center">
                 <Link
                   href={
                     'https://www.swissmadesoftware.org/companies/apptiva-ag/home.html'
@@ -120,8 +120,8 @@ export default function Footer({ initialYear }: { initialYear: number }) {
                 >
                   <Image
                     src={sms}
-                    className="w-32 mix-blend-luminosity"
-                    alt="Swiss Made Software"
+                    className="h-auto w-32"
+                    alt="Swiss Made Software + AI"
                   ></Image>
                 </Link>
                 <Link href={'https://www.berufsbildung-schweiz.ch/'}>
