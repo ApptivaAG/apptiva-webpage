@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import redirects from '../../../redirects'
 
 const { getPosts, load } = vi.hoisted(() => ({
   getPosts: vi.fn(),
@@ -59,7 +60,6 @@ describe('site page inventory', () => {
     expect(paths).toEqual(
       expect.arrayContaining([
         '/',
-        '/angebot',
         '/faq',
         '/media',
         '/forumsangebot',
@@ -74,13 +74,18 @@ describe('site page inventory', () => {
     expect(findPage(pages, '/tracking')?.sitemap).toBeUndefined()
   })
 
+  it('permanently redirects the Angebot index to the root and excludes it from the inventory', () => {
+    expect(redirects()).toContainEqual({
+      source: '/angebot',
+      destination: '/',
+      permanent: true,
+    })
+    expect(findPage(buildSitePages(data()), '/angebot')).toBeUndefined()
+  })
+
   it('adds the intended sitemap metadata to the new static pages', () => {
     const pages = buildSitePages(data())
 
-    expect(findPage(pages, '/angebot')?.sitemap).toMatchObject({
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    })
     expect(findPage(pages, '/faq')?.sitemap).toMatchObject({
       changeFrequency: 'weekly',
       priority: 0.5,

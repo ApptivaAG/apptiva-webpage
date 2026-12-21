@@ -9,6 +9,11 @@ export default function redirects() {
       statusCode: 301,
     },
     {
+      source: '/angebot',
+      destination: '/',
+      permanent: true,
+    },
+    {
       source: '/projekte/restaurant-bestell-app-payflink',
       destination: '/projekte/restaurant-bestell-app-injoi',
       permanent: true,
