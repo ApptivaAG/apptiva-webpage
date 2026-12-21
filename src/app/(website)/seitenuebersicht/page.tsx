@@ -23,9 +23,9 @@ import {
 import { cn } from '@/utils/cn'
 
 const url = '/seitenuebersicht'
-const title = 'Alle Seiten'
+const title = 'Seitenübersicht: Angebote, Projekte & Wissen'
 const description =
-  'Entdecke alle Seiten zu unseren Angeboten, Projekten und unserem Wissen auf einen Blick.'
+  'Alle Seiten von Apptiva im Überblick: Finde Angebote zu Chatbots, Business-KI und Softwareentwicklung sowie Projekte, Fachwissen und Kontakt.'
 
 const headline = 'Alles von Apptiva auf einen Blick'
 const lead =
@@ -237,7 +237,7 @@ export default async function SitePagesOverview() {
       <PageHeader
         title={headline}
         lead={lead}
-        links={[{ name: title, href: url }]}
+        links={[{ name: 'Alle Seiten', href: url }]}
       />
       <Section>
         <div className="content space-y-8">

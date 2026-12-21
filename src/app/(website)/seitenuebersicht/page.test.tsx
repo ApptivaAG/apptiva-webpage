@@ -70,14 +70,14 @@ describe('site pages overview', () => {
 
   it('defines canonical and Open Graph metadata', () => {
     expect(metadata).toMatchObject({
-      title: 'Alle Seiten',
+      title: 'Seitenübersicht: Angebote, Projekte & Wissen',
       description:
-        'Entdecke alle Seiten zu unseren Angeboten, Projekten und unserem Wissen auf einen Blick.',
+        'Alle Seiten von Apptiva im Überblick: Finde Angebote zu Chatbots, Business-KI und Softwareentwicklung sowie Projekte, Fachwissen und Kontakt.',
       alternates: { canonical: '/seitenuebersicht' },
       openGraph: {
-        title: 'Alle Seiten',
+        title: 'Seitenübersicht: Angebote, Projekte & Wissen',
         description:
-          'Entdecke alle Seiten zu unseren Angeboten, Projekten und unserem Wissen auf einen Blick.',
+          'Alle Seiten von Apptiva im Überblick: Finde Angebote zu Chatbots, Business-KI und Softwareentwicklung sowie Projekte, Fachwissen und Kontakt.',
         url: '/seitenuebersicht',
       },
     })
