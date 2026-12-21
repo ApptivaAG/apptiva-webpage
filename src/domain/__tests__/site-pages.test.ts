@@ -402,7 +402,7 @@ describe('site page inventory', () => {
       expect.arrayContaining([
         ['person'],
         ['service-page'],
-        ['project'],
+        ['project', 'customer'],
         ['glossary'],
       ])
     )

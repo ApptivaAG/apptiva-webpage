@@ -27,6 +27,7 @@ export async function ProjectListing({
   const { isEnabled } = await draftMode()
   const { draft, published } = await load(projectsQuery, isEnabled, undefined, [
     'project',
+    'customer',
   ])
 
   return isEnabled ? (

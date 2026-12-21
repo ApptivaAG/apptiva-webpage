@@ -16,7 +16,7 @@ export async function projectMetadata(
     projectBySlugQuery,
     isEnabled,
     { slug },
-    ['project']
+    ['project', 'customer']
   )
 
   if (!project || !matchesCategory(project, category)) notFound()
@@ -49,7 +49,7 @@ export async function ProjectPage({
     projectBySlugQuery,
     isEnabled,
     params,
-    ['project', params.slug]
+    ['project', 'customer', params.slug]
   )
 
   if (!published || !matchesCategory(published, category)) {

@@ -14,6 +14,7 @@ type Props = { params: Promise<{ slug: string[] }> }
 export async function generateStaticParams() {
   const { published: projects } = await load(projectsQuery, false, undefined, [
     'project',
+    'customer',
   ])
   return [
     { slug: ['chatbots'] },

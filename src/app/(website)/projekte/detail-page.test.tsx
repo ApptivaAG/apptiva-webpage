@@ -41,7 +41,7 @@ describe('projectMetadata', () => {
       expect.anything(),
       true,
       { slug: 'hslu-curriculum-konfigurator' },
-      ['project']
+      ['project', 'customer']
     )
     expect(metadata.title).toBe('HSLU Curriculum Konfigurator | Projekte')
     expect(notFound).not.toHaveBeenCalled()
@@ -58,7 +58,7 @@ describe('projectMetadata', () => {
       expect.anything(),
       false,
       { slug: 'hslu-curriculum-konfigurator' },
-      ['project']
+      ['project', 'customer']
     )
   })
 
@@ -78,5 +78,21 @@ describe('projectMetadata', () => {
     await expect(
       ProjectPage({ params: { slug: 'missing-project' }, category: 'dev' })
     ).rejects.toThrow('NEXT_NOT_FOUND')
+  })
+
+  it('tags project details with customer dependencies', async () => {
+    draftMode.mockResolvedValue({ isEnabled: false })
+    load.mockResolvedValue({
+      published: { slug: 'example-project', tags: ['Webentwicklung'] },
+    })
+
+    await ProjectPage({ params: { slug: 'example-project' }, category: 'dev' })
+
+    expect(load).toHaveBeenCalledWith(
+      expect.anything(),
+      false,
+      { slug: 'example-project' },
+      ['project', 'customer', 'example-project']
+    )
   })
 })

@@ -225,7 +225,7 @@ export async function getSitePages(): Promise<SitePage[]> {
       getPosts(),
       load(authorProfilesQuery, false, {}, ['person']),
       load(servicesQuery, false, undefined, ['service-page']),
-      load(projectsQuery, false, undefined, ['project']),
+      load(projectsQuery, false, undefined, ['project', 'customer']),
       load(glossaryQuery, false, undefined, ['glossary']),
     ])
 
