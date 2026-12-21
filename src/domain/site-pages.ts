@@ -90,7 +90,6 @@ export function buildSitePages(data: SitePageData): SitePage[] {
     page('/blog', 'Blog', 'blog', 'daily', 0.5),
     page('/apptiva-lernt', 'Apptiva lernt', 'apptiva-lernt', 'weekly', 0.5),
     page('/glossar', 'Glossar', 'glossar', 'weekly', 0.5),
-    page('/forumsangebot', 'Forumsangebot', 'angebot', 'monthly', 0.5),
     page('/impressum', 'Impressum', 'rechtliches', 'monthly', 0.3),
     page(
       '/datenschutzerklaerung',

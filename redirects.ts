@@ -14,6 +14,11 @@ export default function redirects() {
       permanent: true,
     },
     {
+      source: '/forumsangebot',
+      destination: '/',
+      permanent: true,
+    },
+    {
       source: '/projekte/restaurant-bestell-app-payflink',
       destination: '/projekte/restaurant-bestell-app-injoi',
       permanent: true,

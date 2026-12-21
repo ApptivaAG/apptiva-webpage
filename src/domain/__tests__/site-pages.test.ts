@@ -62,7 +62,6 @@ describe('site page inventory', () => {
         '/',
         '/faq',
         '/media',
-        '/forumsangebot',
         '/seitenuebersicht',
         '/tracking',
         '/impressum',
@@ -83,6 +82,15 @@ describe('site page inventory', () => {
     expect(findPage(buildSitePages(data()), '/angebot')).toBeUndefined()
   })
 
+  it('permanently redirects the Forumsangebot to the root and excludes it from the inventory', () => {
+    expect(redirects()).toContainEqual({
+      source: '/forumsangebot',
+      destination: '/',
+      permanent: true,
+    })
+    expect(findPage(buildSitePages(data()), '/forumsangebot')).toBeUndefined()
+  })
+
   it('adds the intended sitemap metadata to the new static pages', () => {
     const pages = buildSitePages(data())
 
@@ -93,10 +101,6 @@ describe('site page inventory', () => {
     expect(findPage(pages, '/media')?.sitemap).toMatchObject({
       changeFrequency: 'monthly',
       priority: 0.3,
-    })
-    expect(findPage(pages, '/forumsangebot')?.sitemap).toMatchObject({
-      changeFrequency: 'monthly',
-      priority: 0.5,
     })
     expect(findPage(pages, '/seitenuebersicht')?.sitemap).toMatchObject({
       changeFrequency: 'weekly',

@@ -112,7 +112,6 @@ const pageDescriptions: Record<string, string> = {
   '/angebot': 'Unsere Dienstleistungen im Überblick.',
   '/angebot/chatbots/demo-vereinbaren':
     'Erlebe einen Chatbot live und vereinbare eine persönliche Demo.',
-  '/forumsangebot': 'Unser Angebot für Foren und Community-Plattformen.',
   '/projekte': 'Alle Projekte auf einen Blick, nach Themen sortiert.',
   '/projekte/chatbots': 'Chatbot-Projekte aus der Praxis.',
   '/projekte/development': 'Projekte aus der Softwareentwicklung.',

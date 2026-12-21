@@ -31,18 +31,6 @@ const forms: FormDefinition[] = [
     optional: { company: 'Beispiel AG', referrer: 'Empfehlung' },
   },
   {
-    name: 'Forum',
-    path: '/forumsangebot',
-    button: 'Kostenlos anmelden',
-    recipient: 'klar@apptiva.ch',
-    subject: "What's next Forumsangebot",
-    required: { name: 'Alex Muster', email, company: 'Beispiel AG' },
-    optional: {
-      phone: '+41 41 555 01 02',
-      message: 'Ich möchte mehr über Chatbots erfahren.',
-    },
-  },
-  {
     name: 'Chatbot demo',
     path: '/angebot/chatbots/demo-vereinbaren',
     button: 'Demo anfordern',

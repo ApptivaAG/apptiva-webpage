@@ -154,11 +154,10 @@ pnpm email:dev         # Preview emails (localhost:3001)
 
 ### Manual Testing
 
-Test all 3 contact forms with production Resend API:
+Test the contact forms with production Resend API:
 
 1. **Main contact** → `info@apptiva.ch`
-2. **Forum** (`/forumsangebot`) → `klar@apptiva.ch`
-3. **Chatbot demo** (`/angebot/chatbots/demo-vereinbaren`) → `klar@apptiva.ch`
+2. **Chatbot demo** (`/angebot/chatbots/demo-vereinbaren`) → `klar@apptiva.ch`
 
 **Verify**: Sender copy + internal copy both arrive, check [Resend dashboard](https://resend.com/emails)
 
