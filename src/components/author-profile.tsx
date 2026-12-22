@@ -273,6 +273,7 @@ function ProfileSectionView({
     <Section
       id={`profil-${section._key}`}
       intent={dark ? 'dark' : index % 2 ? 'lightGray' : 'light'}
+      className="[&_strong]:font-bold"
     >
       <div className="content">
         <div
