@@ -2,9 +2,7 @@
   "$schema": "https://schema.railpack.com",
   "steps": {
     "build": {
-      "commands": [
-        "pnpm build && if [ \"${SANITY_DEPLOY_ENABLED:-false}\" = \"true\" ]; then pnpm sanity:deploy; else echo 'Skipping Studio registration'; fi"
-      ]
+      "commands": ["sh script/railpack-build.sh"]
     }
   }
 }

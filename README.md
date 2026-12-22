@@ -35,7 +35,7 @@ The production site is hosted on our Coolify server at [https://apptiva.ch](http
 
 On every push to the `master` branch, the repository webhook triggers Coolify to build the webpage from source on the server and deploy it. GitHub Actions does not build or publish a Docker image.
 
-Coolify uses the build command in [`railpack.json`](railpack.json). It runs `pnpm build`, then `pnpm sanity:deploy` only when `SANITY_DEPLOY_ENABLED=true`. The app starts with `pnpm start`, using Next.js standalone output. Keep Coolify's custom build command unset so the repository configuration applies. Configure the required build-time and runtime environment variables in Coolify, including `NEXT_PUBLIC_*` values needed during the build.
+Coolify uses the build command in [`railpack.json`](railpack.json), which runs [`script/railpack-build.sh`](script/railpack-build.sh). The script runs `pnpm build`, then `pnpm sanity:deploy` only when `SANITY_DEPLOY_ENABLED=true`. The app starts with `pnpm start`, using Next.js standalone output. Keep Coolify's custom build command unset so the repository configuration applies. Configure the required build-time and runtime environment variables in Coolify, including `NEXT_PUBLIC_*` values needed during the build.
 
 Set these build-time values separately in Coolify's production and preview
 environment variable groups:
