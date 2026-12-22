@@ -8,6 +8,12 @@
       "environment": {
         "NEXT_DEV_URL": "http://localhost:3000"
       }
+    },
+    "servers": {
+      "sanity": {
+        "type": "remote",
+        "url": "https://mcp.sanity.io"
+      }
     }
   },
   "skills": {
