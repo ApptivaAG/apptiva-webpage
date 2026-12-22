@@ -1,4 +1,3 @@
-import { PortableText } from '@portabletext/react'
 import Heading from '@/components/heading'
 import SanityImage from '@/components/sanity-image'
 import Section from '@/components/section'
@@ -7,6 +6,7 @@ import { ModuleData } from '@/sanity/lib/queries'
 import { cleanStega } from '@/utils/clean-stega'
 import { cn } from '@/utils/cn'
 import { formatIds } from '@/utils/format-ids'
+import { PortableText } from '@portabletext/react'
 import { Card } from '../../ui/card'
 import { moduleStyleToSectionIntent } from '../utils'
 
@@ -69,10 +69,10 @@ export default function CardFlow(props: { module: ModuleData }) {
                   )}
                   <div
                     className={cn(
-                      'flex flex-1 flex-col gap-6 border p-6 md:p-9',
+                      'flex flex-1 flex-col gap-2 border p-6 md:gap-6 md:p-9',
                       style === 'dark' ? 'bg-primary' : 'bg-base-white',
                       hasCoverImage
-                        ? 'rounded-b-lg border-t-0 md:pt-6'
+                        ? 'rounded-b-lg border-t-0 pt-6'
                         : 'rounded-lg'
                     )}
                   >
