@@ -75,7 +75,7 @@ export default function CardList(props: { module: ModuleData }) {
                 >
                   {card.content && (
                     <AccordionContent className="data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down">
-                      <div className="pt-6">
+                      <div className="pt-4 md:pt-6">
                         <StyledPortableText content={card.content} />
                       </div>
                     </AccordionContent>

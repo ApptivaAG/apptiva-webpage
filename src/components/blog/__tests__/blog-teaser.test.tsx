@@ -1,6 +1,6 @@
+import type { CmsBlog } from '@/domain/types'
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import type { CmsBlog } from '@/domain/types'
 import { BlogTeaser } from '../blog-teaser'
 
 vi.mock('@/components/sanity-image', () => ({ default: () => null }))
@@ -45,7 +45,7 @@ describe('BlogTeaser', () => {
       expect(excerpt).not.toHaveClass('flex-1', 'mb-6')
       expect(screen.getByText(post.title)).toHaveClass('leading-5')
       const articleLink = screen.getByRole('link', { name: /Zum Artikel/ })
-      expect(articleLink).toHaveClass('-mt-2', 'font-bold')
+      expect(articleLink).toHaveClass('-mt-4', 'font-bold')
       expect(excerpt.nextElementSibling).toBe(articleLink)
       expect(excerpt.parentElement).toHaveClass('gap-4')
       expect(articleLink).toHaveAttribute('href', `/${parentSlug}/${post.slug}`)

@@ -51,13 +51,19 @@ export default function CardCarousel(props: { module: ModuleData }) {
                   {card.coverImage?.asset && (
                     <SanityImage
                       image={card.coverImage}
-                      className="-mx-6 -mt-6 mb-6 aspect-video w-[calc(100%+3rem)] max-w-none object-cover md:-mx-9 md:-mt-9 md:mb-0 md:aspect-[3/1] md:w-[calc(100%+4.5rem)]"
+                      className="-mx-6 -mt-6 mb-4 aspect-video w-[calc(100%+3rem)] max-w-none object-cover md:-mx-9 md:-mt-9 md:mb-0 md:aspect-[3/1] md:w-[calc(100%+4.5rem)]"
                       sizes="100vw"
                     />
                   )}
                   <div className="flex flex-1 flex-col gap-24 md:flex-row">
                     <div className="relative md:pl-10 md:pt-10 lg:py-16 lg:pl-16">
-                      <div className="clear-both h-16">
+                      <div
+                        className={
+                          card.pill
+                            ? 'clear-both pb-4 md:h-16 md:pb-0'
+                            : 'clear-both hidden md:block md:h-16'
+                        }
+                      >
                         <div className="flex gap-2">
                           {card.pill && (
                             <div className="w-full">
@@ -69,7 +75,7 @@ export default function CardCarousel(props: { module: ModuleData }) {
                         </div>
                       </div>
 
-                      <Heading level={3} className="mb-7">
+                      <Heading level={3} className="mb-4 md:mb-7">
                         {card.title}
                       </Heading>
                       {card.content && (

@@ -45,7 +45,7 @@ export default function Team(props: { module: ModuleData }) {
                     className="aspect-[4/5] -translate-x-2 rounded-lg object-cover"
                     sizes="200px"
                   />
-                  <div className="flex-1 pt-6 md:mx-0">
+                  <div className="flex-1 pt-4 md:mx-0 md:pt-6">
                     <Heading level={4}>{person.personName}</Heading>
                     <Heading level={5}>{person.role}</Heading>
                     {person.hasAuthorProfile && person.slug && (
