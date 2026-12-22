@@ -35,7 +35,49 @@ The production site is hosted on our Coolify server at [https://apptiva.ch](http
 
 On every push to the `master` branch, the repository webhook triggers Coolify to build the webpage from source on the server and deploy it. GitHub Actions does not build or publish a Docker image.
 
-Coolify uses the existing `pnpm build` and `pnpm start` commands with Next.js standalone output. Configure the required build-time and runtime environment variables in Coolify, including `NEXT_PUBLIC_*` values needed during the build.
+Coolify uses the build command in [`railpack.json`](railpack.json). It runs `pnpm build`, then `pnpm sanity:deploy` only when `SANITY_DEPLOY_ENABLED=true`. The app starts with `pnpm start`, using Next.js standalone output. Keep Coolify's custom build command unset so the repository configuration applies. Configure the required build-time and runtime environment variables in Coolify, including `NEXT_PUBLIC_*` values needed during the build.
+
+Set these build-time values separately in Coolify's production and preview
+environment variable groups:
+
+| Variable | Production | Preview |
+| --- | --- | --- |
+| `SANITY_DEPLOY_ENABLED` | `true` | `false` |
+| `SANITY_AUTH_TOKEN` | Dedicated Sanity deploy token | Not available |
+
+Coolify can copy new production variables into the preview group. Check both
+groups when adding credentials. The deploy token must not be available during
+preview builds or at runtime. Preview builds skip Studio registration so PR
+schemas do not overwrite the production registration.
+
+## Sanity Content Agent
+
+Open [Sanity Dashboard](https://www.sanity.io/welcome), select the project's
+organization, and open the [Content Agent](https://www.sanity.io/docs/content-agent/introduction)
+panel. It uses your existing Sanity permissions. Review proposed edits before
+confirming them as drafts or adding them to a content release. Publishing is a
+separate human action. Messages and tool executions consume AI Credits, so test
+bulk changes on a small batch first.
+
+Writing instructions live in **Dashboard > Account settings > Content Agent**
+for personal chats, or **Sanity Manage > Organization > Settings > Content Agent**
+for organization-wide guidance. The agent cannot read this repository's local
+instruction files. Instructions do not replace review or enforce permissions.
+
+### Maintenance
+
+- Keep `pnpm sanity:deploy` in the production deployment pipeline. It refreshes
+  the registered schema and manifest for `https://apptiva.ch/studio` so the agent
+  understands schema changes. It does not modify content documents.
+- Registration requires `SANITY_DEPLOY_ENABLED=true` and the build-time secret
+  `SANITY_AUTH_TOKEN` in Coolify's production environment, using a dedicated Sanity
+  deploy token. Keep it out of Git and preview deployments.
+  Local development and test builds do not need it.
+- `next-sanity`'s `NextStudio` component supplies the Dashboard bridge script.
+  Do not add a duplicate script to the app layout.
+- Keep the Studio reachable and embeddable by Dashboard. `X-Frame-Options: DENY`
+  or `SAMEORIGIN` blocks embedding; any `frame-ancestors` policy must allow
+  `https://*.sanity.io`. See [Dashboard configuration](https://www.sanity.io/docs/dashboard/dashboard-configure).
 
 ## Contact form spam check
 

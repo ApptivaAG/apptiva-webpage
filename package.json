@@ -6,6 +6,7 @@
     "dev": "next dev --turbopack",
     "build": "next build && cp -r public .next/standalone/ && cp -r .next/static .next/standalone/.next/",
     "start": "node .next/standalone/server.js",
+    "sanity:deploy": "sanity deploy --external --url https://apptiva.ch/studio --schema-required",
     "lint": "tsc --noEmit && biome check src",
     "format": "biome format src --write",
     "vulns": "snyk test --all-projects --detection-depth=1 --exclude=.direnv,.opencode,node_modules,.next,.next-e2e,build --severity-threshold=high",
