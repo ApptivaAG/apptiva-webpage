@@ -36,7 +36,7 @@ export default function CardList(props: { module: ModuleData }) {
             </div>
           )}
         </div>
-        <div className="col-right space-y-4 max-lg:mt-10">
+        <div className="col-right space-y-4 max-lg:mt-6">
           {module.cards?.map((card) => (
             <Card key={card._key} padding="small">
               {card.coverImage?.asset && (
