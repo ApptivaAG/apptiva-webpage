@@ -27,7 +27,7 @@ export default function Footer({ initialYear }: { initialYear: number }) {
   return (
     <>
       {/* The footer has to be higher in the z-index, so that the content coming after the footer is behind */}
-      <footer className="[&_a]:inline-block [&_a]:leading-[1.1] [&_ul>li]:pb-1">
+      <footer className="[&_a]:inline-block [&_a]:leading-[1.1] [&_ul>li]:pb-1 max-sm:[&_a]:min-h-8 max-sm:[&_a]:min-w-8 max-sm:[&_ul>li>a]:flex max-sm:[&_ul>li>a]:items-center max-sm:[&_p>a]:inline-flex max-sm:[&_p>a]:items-center">
         <div className="relative z-10 bg-linear-to-br from-primary-light to-primary-dark bg-300% py-4">
           <div className="mx-4 rounded-md bg-primary text-base-white">
             <div className="flex flex-wrap justify-between gap-x-24 gap-y-12 rounded-md bg-black/40 p-4 sm:p-12">
@@ -167,7 +167,7 @@ export default function Footer({ initialYear }: { initialYear: number }) {
               <RandomText />
             </p>
           </div>
-          <div className="grid gap-x-24 gap-y-8 text-nowrap bg-primary px-4 pb-32 pt-8 text-base-white [grid-template-columns:repeat(auto-fit,minmax(150px,1fr))] sm:p-12 sm:pb-32 lg:px-32 lg:pb-32 lg:pt-24 max-sm:[&_li]:py-1">
+          <div className="grid gap-x-24 gap-y-8 text-nowrap bg-primary px-4 pb-32 pt-8 text-base-white [grid-template-columns:repeat(auto-fit,minmax(150px,1fr))] sm:p-12 sm:pb-32 lg:px-32 lg:pb-32 lg:pt-24">
             <div>
               <Heading level={2} size={4} className="pb-4">
                 Angebot
